@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Fehlerfälle am K-27</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+body{overflow-wrap:anywhere}</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 1 · TFE 1</small><h1>Sechs Fehlerfälle am K-27 – Fallmappe</h1></div>
+</header>
+<main>
+<p><a href="https://bs1-et.github.io/TFE1/el.html">🏠 TFE 1 · Elektrotechnik</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/">📘 Methoden</a></p>
+<div class="intro"><b>Ihr Auftrag:</b> Bei der Erprobung des Versuchsfahrzeugs K-27 sind sechs Fehler aufgefallen. Je Fall: vermuten, rechnen, <b>Online-Diagnose</b> (ab 80 %), <b>Labornachweis</b>, <b>Fehlerprotokoll</b>. Hilfekarten dürfen Sie jederzeit nutzen. Ihr Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung. Die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s0"><div class="nr">0</div><div class="tag">Start</div><h2>Die Mail der Werkstattleitung</h2><ul><li><a target="_blank" rel="noopener" href="pdf/110_EL_Leitsituation-Fehlerfaelle-K27_27.pdf">Leitsituation und Fälle</a></li><li><a target="_blank" rel="noopener" href="pdf/170_EL_Fehlerprotokoll-Fachgespraech_27.pdf">Vorlage Fehlerprotokoll</a></li><li><a target="_blank" rel="noopener" href="pdf/190_EL_Hilfekarten_27.pdf">Hilfekarten H1–H10</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Teamarbeit</a></p></div>
+<div class="st" id="c1"><div class="nr">C1</div><div class="tag">Woche 8</div><h2>Fahrpedal „zu niedrig“</h2><ul><li><a target="_blank" rel="noopener" href="pdf/120_EL_Infoblatt-Spannungsteiler_27.pdf">Infoblatt Spannungsteiler</a></li><li><a target="_blank" rel="noopener" href="pdf/121_EL_Faelle-C1-C2_27.pdf">Fälle C1 und C2</a></li></ul><p><button onclick="starte('t1')">Test starten</button></p><span class="badge" id="b_t1">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c1" onchange="stempel('c1')"> Labornachweis abgezeichnet</label></div>
+<div class="st" id="c2"><div class="nr">C2</div><div class="tag">Woche 8</div><h2>„Kurzschluss Kühlmittelfühler“</h2><ul><li><a target="_blank" rel="noopener" href="pdf/121_EL_Faelle-C1-C2_27.pdf">Fälle C1 und C2</a></li></ul><p><button onclick="starte('t2')">Test starten</button></p><span class="badge" id="b_t2">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c2" onchange="stempel('c2')"> Labornachweis abgezeichnet</label></div>
+<div class="st" id="c3"><div class="nr">C3</div><div class="tag">Woche 9</div><h2>Batterieschütz zieht nicht an</h2><ul><li><a target="_blank" rel="noopener" href="pdf/130_EL_Infoblatt-Quellen_27.pdf">Infoblatt Quellen, Innenwiderstand</a></li><li><a target="_blank" rel="noopener" href="pdf/131_EL_Fall-C3-Batterie_27.pdf">Fall C3</a></li></ul><p><button onclick="starte('t3')">Test starten</button></p><span class="badge" id="b_t3">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c3" onchange="stempel('c3')"> Labornachweis abgezeichnet</label></div>
+<div class="st" id="c4"><div class="nr">C4</div><div class="tag">Woche 10</div><h2>Zweite Batterie wird heiß</h2><ul><li><a target="_blank" rel="noopener" href="pdf/140_EL_Infoblatt-Kirchhoff_27.pdf">Infoblatt Kirchhoff, Überlagerung</a></li><li><a target="_blank" rel="noopener" href="pdf/141_EL_Fall-C4-Zwei-Batterien_27.pdf">Fall C4</a></li></ul><p><button onclick="starte('t4')">Test starten</button></p><span class="badge" id="b_t4">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c4" onchange="stempel('c4')"> Labornachweis abgezeichnet</label></div>
+<div class="st" id="c5"><div class="nr">C5</div><div class="tag">Woche 11</div><h2>Radlastwaage zeigt zu wenig</h2><ul><li><a target="_blank" rel="noopener" href="pdf/150_EL_Infoblatt-Ersatzquelle-Bruecke_27.pdf">Infoblatt Ersatzquelle, Brücke</a></li><li><a target="_blank" rel="noopener" href="pdf/151_EL_Fall-C5-Radlastwaage_27.pdf">Fall C5</a></li></ul><p><button onclick="starte('t5')">Test starten</button></p><span class="badge" id="b_t5">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c5" onchange="stempel('c5')"> Labornachweis abgezeichnet</label></div>
+<div class="st" id="c6"><div class="nr">C6</div><div class="tag">Woche 12</div><h2>480 mA Ruhestrom?</h2><ul><li><a target="_blank" rel="noopener" href="pdf/160_EL_Infoblatt-Messgeraete-Messfehler_27.pdf">Infoblatt Messgeräte, Messfehler</a></li><li><a target="_blank" rel="noopener" href="pdf/161_EL_Fall-C6-Ruhestrom_27.pdf">Fall C6</a></li></ul><p><button onclick="starte('t6')">Test starten</button></p><span class="badge" id="b_t6">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_c6" onchange="stempel('c6')"> Labornachweis abgezeichnet</label></div>
+<div class="st" id="fg"><div class="nr">★</div><div class="tag">Woche 12</div><h2>Fachgespräch und Reflexion</h2><ul><li><a target="_blank" rel="noopener" href="pdf/170_EL_Fehlerprotokoll-Fachgespraech_27.pdf">Bewertungsbogen Fachgespräch</a></li><li><a target="_blank" rel="noopener" href="pdf/191_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#feedback">Feedback</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p><label class="stempel"><input type="checkbox" id="c_fg" onchange="stempel('fg')"> Alle sechs Fehlerprotokolle abgegeben</label></div>
+</div>
+<div id="quiz"></div>
+</main>
+<footer><span>EL · LG 1 · Fehlerfälle am K-27 · zu LS EL 2</span><span>index.html · Rotmaintal E-Umbau und alle Personen sind frei erfunden</span></footer>
+<script>
+const K="tfe1-el-02-fehlerfaelle-k27_", TESTS={"t1": {"titel": "Diagnose C1 – belasteter Spannungsteiler", "fragen": [{"k": "IA3", "t": "Potentiometer 4 kΩ an 5 V in Mittelstellung, unbelastet. Schleiferspannung in V?", "num": 2.5, "tol": 0.01, "u": "V", "e": "U = 5 V · 2 kΩ / 4 kΩ = 2,5 V."}, {"k": "IA3", "t": "Am Schleifer liegen zusätzlich 6 kΩ gegen Masse. Spannung in V? (2 Nachkommastellen)", "num": 2.14, "tol": 0.01, "u": "V", "e": "2 kΩ ∥ 6 kΩ = 1,5 kΩ, U = 5 V · 1,5 / 3,5 = 2,14 V."}, {"k": "IA3", "t": "Um wie viel Prozent ist die Spannung zu niedrig? (1 Nachkommastelle)", "num": 14.3, "tol": 0.3, "u": "%", "e": "(2,5 − 2,143) / 2,5 = 14,3 %."}, {"k": "IC3", "t": "Welche Korrektur ist richtig?", "o": ["Potentiometer mit größerem Widerstand einbauen", "Eingang des Fahrstellers hochohmig machen", "Versorgung erhöhen"], "r": [1], "e": "Die Last muss groß gegen den Teiler sein. Ein größeres Potentiometer verschlimmert den Fehler."}, {"k": "IC3", "t": "Warum liefert ein Fahrpedal im Serienfahrzeug zwei Signale?", "o": ["damit das Signal stärker wird", "damit das Steuergerät Fehler durch Vergleich erkennt", "damit zwei Personen fahren können"], "r": [1], "e": "Ein einzelnes Signal kann falsch sein und trotzdem im erlaubten Bereich liegen."}], "gate": true}, "t2": {"titel": "Diagnose C2 – NTC-Teiler", "fragen": [{"k": "IA3", "t": "Pull-up 3,3 kΩ an 5 V, NTC 500 Ω. Spannung am NTC in V? (2 Nachkommastellen)", "num": 0.66, "tol": 0.01, "u": "V", "e": "5 V · 500 / 3800 = 0,66 V."}, {"k": "IA3", "t": "Falscher Pull-up 33 kΩ, NTC 500 Ω. Spannung in mV? (ganze Zahl)", "num": 75, "tol": 1, "u": "mV", "e": "5 V · 500 / 33 500 = 75 mV."}, {"k": "IC2", "t": "Unter 0,15 V meldet das Steuergerät „Kurzschluss“. Wann erscheint die Meldung mit 33 kΩ?", "o": ["bei kaltem Antrieb", "bei warmem Antrieb", "nie"], "r": [1], "e": "Bei Wärme sinkt der NTC-Widerstand und damit die Spannung."}, {"k": "IA2", "t": "Die Fühlerleitung ist unterbrochen. Welche Spannung misst das Steuergerät?", "o": ["0 V", "2,5 V", "fast 5 V"], "r": [2], "e": "Ohne Strom fällt am Pull-up nichts ab."}], "gate": true}, "t3": {"titel": "Diagnose C3 – Batterie und Ruhestrom", "fragen": [{"k": "IA3", "t": "Leerlauf 12,7 V, bei 80 A nur 10,7 V. Innenwiderstand in mΩ?", "num": 25, "tol": 0.5, "u": "mΩ", "e": "R_i = 2,0 V / 80 A = 25 mΩ."}, {"k": "IA3", "t": "Dieselbe Batterie: Kurzschlussstrom in A?", "num": 508, "tol": 3, "u": "A", "e": "I_K = 12,7 V / 25 mΩ = 508 A."}, {"k": "IA3", "t": "Nutzbar sind 30 Ah, der Ruhestrom beträgt 60 mA. Standzeit in Tagen? (1 Nachkommastelle)", "num": 20.8, "tol": 0.2, "u": "Tage", "e": "30 Ah / 0,06 A = 500 h = 20,8 Tage."}, {"k": "IA2", "t": "Bei welchem Lastwiderstand gibt eine Quelle die größte Leistung ab?", "o": ["R_L = R_i", "R_L viel größer als R_i", "R_L = 0"], "r": [0], "e": "Leistungsanpassung, der Wirkungsgrad beträgt dann nur 50 %."}, {"k": "IC3", "t": "Eine Batterie zeigt im Leerlauf 12,6 V. Ist sie in Ordnung?", "o": ["ja, sicher", "erst eine Prüfung unter Last zeigt es", "nein, sie ist leer"], "r": [1], "e": "Der Innenwiderstand zeigt sich nur bei Strom."}], "gate": true}, "t4": {"titel": "Diagnose C4 – zwei Quellen", "fragen": [{"k": "IA3", "t": "Batterien 12,8 V und 11,8 V parallel, Widerstand im Kreis 50 mΩ. Ausgleichsstrom in A?", "num": 20, "tol": 0.2, "u": "A", "e": "I = 1,0 V / 0,05 Ω = 20 A."}, {"k": "IA3", "t": "Zwei Quellen 10 V (über 100 Ω) und 5 V (über 100 Ω) speisen 100 Ω. Knotenspannung in V?", "num": 5, "tol": 0.05, "u": "V", "e": "(0,1 + 0,05) / 0,03 = 5 V."}, {"k": "IA2", "t": "Der berechnete Batteriestrom ist negativ, angenommen war „Batterie liefert“. Bedeutung?", "o": ["Rechenfehler", "Die Batterie wird geladen", "Die Batterie ist verpolt"], "r": [1], "e": "Der Strom fließt entgegen der angenommenen Richtung."}, {"k": "IC3", "t": "Was prüft ein Hersteller, bevor Zellen parallel geschaltet werden?", "o": ["die Farbe", "dass die Spannungen fast gleich sind", "dass sie leer sind"], "r": [1], "e": "Sonst fließt ein hoher Ausgleichsstrom."}], "gate": true}, "t5": {"titel": "Diagnose C5 – Messbrücke", "fragen": [{"k": "IA3", "t": "Vollbrücke an 5 V, Widerstandsänderung 0,3 %. Differenzspannung in mV?", "num": 15, "tol": 0.2, "u": "mV", "e": "5 V · 0,003 = 15 mV."}, {"k": "IA3", "t": "Brücke mit 350 Ω Innenwiderstand an einem Eingang von 7 kΩ. Angezeigter Anteil in %? (1 Nachkommastelle)", "num": 95.2, "tol": 0.2, "u": "%", "e": "7000 / 7350 = 95,2 %."}, {"k": "IA3", "t": "Brücke wie im Infoblatt 150: R1 = 1 kΩ, R3 = 2 kΩ, R4 = 3 kΩ. R2 für Abgleich in kΩ?", "num": 1.5, "tol": 0.01, "u": "kΩ", "e": "R2 = R1 · R4 / R3 = 1,5 kΩ."}, {"k": "IA2", "t": "Warum sitzt im Drucksensor der Verstärker direkt an der Brücke?", "o": ["damit er warm wird", "damit nur ein starkes Signal über die Leitung läuft", "wegen der Batterie"], "r": [1], "e": "Das kleine Brückensignal wäre auf langen Leitungen störempfindlich."}], "gate": true}, "t6": {"titel": "Diagnose C6 – Messgeräte", "fragen": [{"k": "IB3", "t": "Anzeige 50,0 mA, Unsicherheit ±(1,2 % + 3 D), Auflösung 0,1 mA. Größte Abweichung in mA?", "num": 0.9, "tol": 0.05, "u": "mA", "e": "0,6 mA + 0,3 mA = 0,9 mA."}, {"k": "IA2", "t": "Welche Schaltung passt für einen sehr kleinen Widerstand?", "o": ["stromrichtig", "spannungsrichtig"], "r": [1], "e": "Sonst stört der Widerstand des Strommessers."}, {"k": "IC3", "t": "Nach dem Umschalten von A auf mA springt der Ruhestrom hoch. Warum?", "o": ["Der Stromkreis war kurz unterbrochen, die Steuergeräte sind aufgewacht", "Das Messgerät ist defekt", "Die Batterie ist leer"], "r": [0], "e": "Umschalten in Reihe unterbricht den Kreis."}, {"k": "IA3", "t": "Shunt 200 µΩ, Strom 150 A. Spannung in mV?", "num": 30, "tol": 0.2, "u": "mV", "e": "U = 150 A · 200 µΩ = 30 mV."}], "gate": true}}, ST=[{"id": "s0", "lock": null, "test": null}, {"id": "c1", "lock": null, "test": "t1"}, {"id": "c2", "lock": null, "test": "t2"}, {"id": "c3", "lock": null, "test": "t3"}, {"id": "c4", "lock": null, "test": "t4"}, {"id": "c5", "lock": null, "test": "t5"}, {"id": "c6", "lock": null, "test": "t6"}, {"id": "fg", "lock": null, "test": null}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+
+
+stand();
+</script>
+</body>
+</html>
