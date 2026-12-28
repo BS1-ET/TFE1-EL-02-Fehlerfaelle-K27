@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Messstand Batterie (Fall C3)</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#5f5f5f;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px;max-width:38vw;object-fit:contain}
+header small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+h1{margin:2px 0 0;font-size:1.35rem} h2{font-size:1.1rem;margin:0 0 8px;color:var(--rot)}
+main{max-width:1080px;margin:0 auto;padding:18px}
+a{color:var(--blau)}
+.k{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.intro{border-left:5px solid var(--akz)}
+.stand{display:grid;grid-template-columns:3fr 2fr;gap:18px}
+.dia{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.stand,.dia{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+.last{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1rem;cursor:pointer;min-height:44px}
+.last button{background:#fff;color:var(--dunkel);border:2px solid #bbb}
+.last button.an{border-color:var(--akz);background:#efebe9;font-weight:bold}
+.last button.warn{border-color:var(--rot);color:var(--rot)}
+button.sek{background:#555} #schalter.zu{background:var(--gruen)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #90caf9;outline-offset:1px}
+select,input{font-size:1rem;padding:8px;border:1px solid #999;border-radius:6px;background:#fff;color:inherit}
+.mel{min-height:3em;margin:10px 0 0;padding:8px 12px;border-radius:6px;background:var(--hell);font-size:.95rem}
+.mel.w{background:#ffebee;border-left:4px solid var(--rot)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}
+th{background:#eee} td input{width:100%;min-width:0}
+@media(max-width:500px){td,th{padding:4px}th{font-size:.85rem}td input{padding:8px 4px}.k{padding:12px 10px}main{padding:12px}}
+input.r{border:2px solid var(--gruen);background:#e8f5e9} input.f{border:2px solid var(--rot);background:#ffebee}
+.fb{margin:8px 0 0;font-size:.95rem} .fb.r{color:var(--gruen);font-weight:bold} .fb.f{color:var(--rot)}
+.zeile{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+footer{max-width:1080px;margin:0 auto;padding:8px 18px 24px;color:var(--grau);font-size:.75rem;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+@media print{.np{display:none!important}body{background:#fff}.k{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth"><div><small>EL · LG 1 · Fall C3 · zu Blatt 131, Aufgabe 3</small><h1>Messstand Batterie: Blackbox vermessen</h1></div></header>
+<main>
+<p class="np"><a href="index.html">← Fallmappe Fehlerfälle am K-27</a></p>
+<div class="k intro"><b>Ihr Auftrag:</b> In der Blackbox steckt eine nachgebildete, schwache Batterie: eine Spannungsquelle U<sub>0</sub> und ein Innenwiderstand R<sub>i</sub>. Beide sind verdeckt. Messen Sie von außen U<sub>K</sub> und I bei verschiedenen Lasten und bestimmen Sie daraus R<sub>i</sub>. Ihre Eingaben bleiben nur in diesem Browser gespeichert. Geben Sie keine persönlichen Daten ein.</div>
+
+<div class="k"><div class="stand">
+<div>
+<svg viewBox="0 0 560 270" role="img" aria-labelledby="svgt"><title id="svgt">Messschaltung: Blackbox, Voltmeter an den Klemmen, Schalter S, Amperemeter und Lastwiderstand in Reihe</title>
+<g fill="none" stroke="#222" stroke-width="2">
+<rect x="12" y="34" width="130" height="212" fill="#eee" stroke-dasharray="7 4"/>
+<path d="M146 60H270M330 60H500V105M500 175V220H146M215 60V115M215 165V220"/>
+<path id="hebel" d="M270 60L324 36" stroke-width="3"/>
+<circle cx="215" cy="140" r="25" fill="#fff"/><circle cx="405" cy="60" r="25" fill="#fff"/>
+<rect x="488" y="105" width="24" height="70" id="rl" fill="#fff"/>
+<circle cx="142" cy="60" r="5" fill="#fff"/><circle cx="142" cy="220" r="5" fill="#fff"/>
+</g>
+<circle cx="215" cy="60" r="4"/><circle cx="215" cy="220" r="4"/>
+<g font-size="16" fill="#222"><text x="12" y="25" font-weight="bold" id="bx">Blackbox Nr. 1</text><text x="122" y="84" font-weight="bold">+</text><text x="124" y="212" font-weight="bold">–</text><text x="77" y="150" font-size="42" text-anchor="middle" fill="#777">?</text>
+<text x="215" y="146" text-anchor="middle">V</text><text x="405" y="66" text-anchor="middle">A</text><text x="294" y="84">S</text>
+<text x="478" y="146" text-anchor="end" id="rlt"></text></g>
+<g font-family="Consolas,Menlo,monospace" font-size="21" text-anchor="end"><rect x="250" y="123" width="112" height="36" rx="5" fill="#1b2b1b"/><text x="352" y="148" fill="#b9f6ca" id="uanz"></text></g>
+<g font-family="Consolas,Menlo,monospace" font-size="21" text-anchor="end"><rect x="438" y="6" width="112" height="36" rx="5" fill="#1b2b1b"/><text x="540" y="31" fill="#b9f6ca" id="ianz"></text></g>
+<text x="252" y="178" font-size="13" fill="#5f5f5f">Klemmenspannung</text>
+</svg>
+</div>
+<div class="np">
+<div class="zeile"><label for="nr"><b>Blackbox Nr.</b></label><select id="nr"></select></div>
+<b>Lastwiderstand einsetzen</b><div class="last" id="last"></div>
+<button id="schalter" aria-pressed="false"></button>
+<p class="mel" id="mel" role="status"></p>
+</div></div></div>
+
+<div class="k"><h2>Messwerte eintragen und prüfen</h2>
+<p>Lesen Sie die Messgeräte ab und berechnen Sie die Leistung P<sub>L</sub> = U<sub>K</sub> · I (2 Nachkommastellen). Übertragen Sie die Werte auf Blatt 131.</p>
+<div class="tw"><table><thead><tr><th>R<sub>L</sub></th><th>U<sub>K</sub> in V</th><th>I in mA</th><th>P<sub>L</sub> in W</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p class="np"><button id="pruef">Messwerte prüfen</button> <button class="sek" id="leer">Tabelle leeren</button></p><p class="fb" id="fbt" role="status"></p></div>
+
+<div class="k"><h2>Auswerten</h2>
+<div class="zeile"><label for="ri">R<sub>i</sub> aus zwei Messungen, in Ω (1 Nachkommastelle):</label><input id="ri" inputmode="decimal" autocomplete="off" size="7"></div>
+<div class="zeile"><label for="pm">Größte Leistung bei R<sub>L</sub> =</label><select id="pm"></select></div>
+<p class="np"><button id="ausw">Auswertung prüfen</button> <button class="sek" id="druck">Nachweis drucken</button></p><p class="fb" id="fba" role="status"></p></div>
+
+<div class="k"><h2>Ihre Kennlinien</h2><p>Jede vollständig richtige Zeile erscheint als Punkt.</p><div class="dia"><svg id="d1" viewBox="0 0 420 270" role="img" aria-label="Klemmenspannung über dem Strom"></svg><svg id="d2" viewBox="0 0 420 270" role="img" aria-label="Leistung über dem Lastwiderstand"></svg></div></div>
+</main>
+<footer><span>EL · LG 1 · Fehlerfälle am K-27 · Messstand Batterie · zu LS EL 2</span><span>messstand-batterie.html · Unterrichtswerte, frei erfunden</span></footer>
+<script>
+const B=[[12.0, 10], [12.4, 12], [12.2, 8.2], [12.6, 18], [11.8, 9], [12.5, 20], [12.1, 11], [12.3, 22], [11.9, 13], [12.6, 24], [12.2, 27], [11.7, 25]], R=[100,47,22,10,4.7], Z=[Infinity,...R], K='tfe1-el-02-messstand_', $=id=>document.getElementById(id);
+const de=(x,n)=>x.toFixed(n).replace('.',','), rn=r=>r===Infinity?'Leerlauf':de(r,r%1?1:0)+' Ω';
+let nr=1, last=100, zu=false, uhr=null, W=neu();
+function neu(){return {t:Z.map(()=>['','','']),ok:Z.map(()=>[null,null,null]),ri:'',pm:'',riok:false}}
+function lade(){try{const w=JSON.parse(localStorage.getItem(K+nr));W=w&&w.t?w:neu()}catch(e){W=neu()}}
+function merke(){try{localStorage.setItem(K+nr,JSON.stringify(W));localStorage.setItem(K+'nr',nr)}catch(e){}}
+function wert(r){const [u,i]=B[nr-1],I=r===Infinity?0:u/(i+r);return {U:u-I*i,I:I*1000,P:(u-I*i)*I}}
+function zahl(s){s=String(s).trim().replace(',','.');return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN}
+function melde(t,w){$('mel').innerHTML=t;$('mel').classList.toggle('w',!!w)}
+function zeig(){
+  const w=zu?wert(last):wert(Infinity);
+  $('uanz').textContent=de(w.U,2)+' V';$('ianz').textContent=Math.round(w.I)+' mA';
+  $('hebel').setAttribute('d',zu?'M270 60L330 60':'M270 60L324 36');$('bx').textContent='Blackbox Nr. '+nr;
+  $('rlt').textContent=last?rn(last):'0 Ω';$('rl').setAttribute('fill',zu&&wert(last).P>2?'#ffccbc':'#fff');
+  $('schalter').textContent=zu?'S öffnen':'S schließen';$('schalter').classList.toggle('zu',zu);$('schalter').setAttribute('aria-pressed',zu);
+  document.querySelectorAll('#last button').forEach(b=>{b.classList.toggle('an',+b.dataset.r===last);b.setAttribute('aria-pressed',+b.dataset.r===last)});
+}
+function oeffne(){zu=false;clearTimeout(uhr)}
+function schalte(){
+  if(zu){oeffne();melde('S ist offen: Leerlauf, es fließt kein Strom.')}
+  else{zu=true;const w=wert(last);
+    if(last===0){const [u,i]=B[nr-1];melde('<b>Kurzschluss!</b> U<sub>K</sub> ist 0 V, es fließt I<sub>K</sub> = U<sub>0</sub> / R<sub>i</sub> = '+de(u/i,2)+' A. Die ganze Leistung wird in der Blackbox zu Wärme. Bei einer echten Batterie mit wenigen mΩ wären es mehrere hundert Ampere: Brand- und Verletzungsgefahr.',1)}
+    else{melde('S ist geschlossen. Lesen Sie U<sub>K</sub> und I ab und öffnen Sie S wieder.');
+      if(w.P>1)uhr=setTimeout(()=>melde('Der Lastwiderstand wird heiß. Öffnen Sie S. Am Labortisch immer nur kurz messen.',1),12000)}}
+  zeig();
+}
+function baue(){
+  B.forEach((b,i)=>$('nr').add(new Option(i+1,i+1)));$('pm').add(new Option('bitte wählen',''));R.forEach(r=>$('pm').add(new Option(rn(r),r)));
+  $('last').innerHTML=[...R,0].map(r=>'<button data-r="'+r+'"'+(r?'':' class="warn"')+'>'+(r?rn(r):'Kurzschluss')+'</button>').join('');
+  $('last').onclick=e=>{const b=e.target.closest('button');if(!b)return;oeffne();last=+b.dataset.r;melde(last?rn(last)+' eingesetzt, S ist offen.':'Am Labortisch verboten. Hier dürfen Sie es gefahrlos ausprobieren.',!last);zeig()};
+  const n=['Klemmenspannung in Volt','Strom in Milliampere','Leistung in Watt'];
+  $('tab').innerHTML=Z.map((r,z)=>'<tr><th scope="row">'+rn(r)+'</th>'+n.map((t,s)=>'<td><input inputmode="decimal" autocomplete="off" id="z'+z+s+'" aria-label="'+t+' bei '+rn(r)+'"></td>').join('')+'</tr>').join('');
+  $('tab').oninput=e=>{const [,z,s]=e.target.id;W.t[z][s]=e.target.value;W.ok[z][s]=null;e.target.className='';merke();male()};
+}
+function fuelle(){Z.forEach((r,z)=>[0,1,2].forEach(s=>{const e=$('z'+z+s);e.value=W.t[z][s];e.className=W.ok[z][s]===null?'':W.ok[z][s]?'r':'f'}));$('ri').value=W.ri;$('pm').value=W.pm;$('nr').value=nr;$('fbt').textContent=$('fba').textContent='';male()}
+function pruefe(){
+  let l=0,f=0,e='';
+  Z.forEach((r,z)=>{const w=wert(r),s=[w.U,w.I,w.P],tol=[.06,Math.max(1.01,w.I*.006),Math.max(.02,w.P*.015)];
+    s.forEach((x,i)=>{if(W.t[z][i].trim()===''){l++;W.ok[z][i]=null;return}const v=zahl(W.t[z][i]),ok=!isNaN(v)&&Math.abs(v-x)<=tol[i];W.ok[z][i]=ok;
+      if(!ok){f++;if(i===1&&Math.abs(v*1000-x)<=tol[1]&&x>0)e='Beim Strom ist mA gefragt, nicht A.';else if(i===2&&x>0&&Math.abs(v/1000-x)<=tol[2])e='Leistung: Strom in A einsetzen, nicht in mA.'}})});
+  merke();fuelle();const p=$('fbt');
+  p.className='fb '+(f?'f':l?'':'r');p.textContent=f?f+(f>1?' Werte sind':' Wert ist')+' noch nicht richtig (rot). '+(e||'Messen bzw. rechnen Sie nach.'):l?'Bisher alles richtig, es fehlen noch '+l+' Werte.':'Alle Messwerte und Leistungen sind richtig.';
+}
+function auswerte(){
+  const [u,i]=B[nr-1],v=zahl($('ri').value),pm=R.reduce((a,r)=>wert(r).P>wert(a).P?r:a);W.ri=$('ri').value;W.pm=$('pm').value;
+  const a=!isNaN(v)&&Math.abs(v-i)<=Math.max(.3,i*.03),b=+W.pm===pm;W.riok=a;let t=[];
+  if(a)t.push('Rᵢ ist richtig.');else if(isNaN(v))t.push('Geben Sie Rᵢ als Zahl ein.');else if(R.some(r=>Math.abs(v-r)<.05*r))t.push('Das ist ein Lastwiderstand. Für Rᵢ brauchen Sie die Spannung, die gegenüber dem Leerlauf fehlt.');else t.push('Rᵢ stimmt noch nicht. Teilen Sie die Spannungsänderung durch die Stromänderung (Strom in A).');
+  t.push(b?'Die größte gemessene Leistung ist richtig gewählt.'+(a?' Sie liegt bei dem Lastwiderstand, der am besten zu Rᵢ passt (Leistungsanpassung).':''):'Vergleichen Sie die Leistungen in der Tabelle noch einmal.');
+  $('fba').className='fb '+(a&&b?'r':'f');$('fba').textContent=t.join(' ');merke();male();
+}
+const ix=(a,b)=>a+'<tspan dy="3" font-size="9">'+b+'</tspan><tspan dy="-3">&#8203;</tspan>';
+function achsen(xt,yt,xs,ys,X,Y){let h='<g stroke="#ddd">',t='<g font-size="12" fill="#444">';xs.forEach(x=>{h+='<path d="M'+X(x[0])+' 20V225"/>';t+='<text text-anchor="middle" x="'+X(x[0])+'" y="241">'+x[1]+'</text>'});ys.forEach(y=>{h+='<path d="M45 '+Y(y)+'H405"/>';t+='<text text-anchor="end" x="40" y="'+(Y(y)+4)+'">'+y+'</text>'});return h+'</g><path d="M45 20V225H405" stroke="#222" fill="none"/>'+t+'<text x="405" y="262" text-anchor="end">'+xt+'</text><text x="45" y="13">'+yt+'</text></g>'}
+function male(){
+  const g=Z.map((r,z)=>({r,w:wert(r),ok:W.ok[z].every(x=>x===true)})).filter(p=>p.ok),[u,i]=B[nr-1],pk=(x,y)=>'<circle r="5" fill="#C62828" cx="'+x+'" cy="'+y+'"/>';
+  const X=I=>45+I/1000*360,Y=U=>225-U/14*205;let h=achsen('I in mA',ix('U','K')+' in V',[0,200,400,600,800,1000].map(x=>[x,x]),[0,2,4,6,8,10,12,14],X,Y);
+  if(W.riok){const e=Math.min(1,u/i);h+='<path stroke="#1565c0" stroke-width="2" d="M'+X(0)+' '+Y(u)+'L'+X(e*1000)+' '+Y(u-e*i)+'"/>'}
+  $('d1').innerHTML=h+g.map(p=>pk(X(p.w.I),Y(p.w.U))).join('');
+  const V=r=>45+Math.log(r/3)/Math.log(50)*360,Q=P=>225-P/5*205;h=achsen(ix('R','L')+' in Ω',ix('P','L')+' in W',[...R].map(r=>[r,de(r,r%1?1:0)]),[0,1,2,3,4,5],V,Q);
+  if(W.riok){let d='';for(let r=3;r<=150;r*=1.05)d+=(d?'L':'M')+V(r)+' '+Q(wert(r).P);h+='<path stroke="#1565c0" stroke-width="2" fill="none" d="'+d+'"/>'}
+  $('d2').innerHTML=h+g.filter(p=>p.r<Infinity).map(p=>pk(V(p.r),Q(p.w.P))).join('');
+}
+baue();try{nr=Math.min(12,Math.max(1,+localStorage.getItem(K+'nr')||1))}catch(e){}
+lade();fuelle();melde('S ist offen: Das Voltmeter zeigt die Leerlaufspannung.');zeig();
+$('schalter').onclick=schalte;
+$('nr').onchange=e=>{oeffne();last=100;nr=+e.target.value;lade();merke();fuelle();melde('Blackbox Nr. '+nr+' angeschlossen, S ist offen.');zeig()};
+$('ri').oninput=()=>{W.ri=$('ri').value;W.riok=false;merke();male()};$('pm').onchange=()=>{W.pm=$('pm').value;merke()};
+$('pruef').onclick=pruefe;$('ausw').onclick=auswerte;$('druck').onclick=()=>window.print();
+$('leer').onclick=()=>{W=neu();merke();fuelle()};
+</script>
+</body>
+</html>
